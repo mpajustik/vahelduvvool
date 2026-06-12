@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vahelduvvoolu simulatsioon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">LoodusSimulaator AI • füüsika</p>
+        <h1>Vahelduvvool: genereerimine, hetkväärtused ja efektiivväärtused</h1>
+        <p class="lead">
+          Uuri, kuidas pöörlev juhtmekeerd magnetväljas tekitab sinusoidaalse pinge ning kuidas
+          pinge, voolutugevuse ja võimsuse efektiivväärtused on seotud hetkväärtustega.
+        </p>
+      </div>
+      <div class="hero-card" aria-label="Peamised valemid">
+        <span>u = U<sub>m</sub> sin(ωt)</span>
+        <span>i = I<sub>m</sub> sin(ωt − φ)</span>
+        <span>U = U<sub>m</sub> / √2</span>
+        <span>I = I<sub>m</sub> / √2</span>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="Lehe osade navigeerimine">
+      <a href="#avaleht">Avaleht</a>
+      <a href="#teooria">Teooria</a>
+      <a href="#simulatsioon">Simulatsioon</a>
+      <a href="#naited">Elulised näited</a>
+      <a href="#ylesanded">Ülesanded</a>
+      <a href="#tunnikontroll">Tunnikontroll</a>
+      <a href="#kokkuvote">Kokkuvõte</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="avaleht" class="section card">
+      <h2>Avaleht</h2>
+      <div class="two-column">
+        <div>
+          <h3>Mida uurime?</h3>
+          <p>
+            Vahelduvvool on elektrivool, mille tugevus ja suund muutuvad ajas perioodiliselt.
+            Selles õppemudelis keskendume sinusoidaalsele vahelduvvoolule, mida kasutatakse
+            elektrivõrkudes ja paljudes kodustes seadmetes.
+          </p>
+          <p class="note">
+            Trafo teemat selles simulatsioonis ei käsitleta. Siin on põhirõhk generaatoril,
+            hetkväärtustel, efektiivväärtustel ning pinge ja voolutugevuse graafikutel.
+          </p>
+        </div>
+        <div>
+          <h3>Õpieesmärgid</h3>
+          <ul class="check-list">
+            <li>Selgitad, miks pöörlev juhtmekeerd magnetväljas tekitab vahelduvpinge.</li>
+            <li>Leiad pinge ja voolutugevuse hetkväärtuse antud ajahetkel.</li>
+            <li>Teisendad maksimaalväärtust ja efektiivväärtust: U<sub>m</sub> ↔ U ning I<sub>m</sub> ↔ I.</li>
+            <li>Loed pinge ja voolutugevuse sinusoidgraafikuid.</li>
+            <li>Arvutad takistil eralduva keskmise võimsuse efektiivväärtuste abil.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="teooria" class="section card">
+      <h2>Teooria</h2>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h3>Põhimõisted</h3>
+          <dl class="definition-list">
+            <dt>Vahelduvvool</dt>
+            <dd>Elektrivool, mille suund ja tugevus muutuvad ajas perioodiliselt.</dd>
+            <dt>Hetkväärtus</dt>
+            <dd>Suuruse väärtus ühel kindlal ajahetkel. Hetkväärtusi tähistatakse väikeste tähtedega: u, i, p.</dd>
+            <dt>Maksimaalväärtus ehk amplituud</dt>
+            <dd>Suurim positiivne väärtus sinusoidi tipul: U<sub>m</sub>, I<sub>m</sub>.</dd>
+            <dt>Efektiivväärtus</dt>
+            <dd>Selline alalisvoolu või alalispinge väärtus, mis annaks takistis sama keskmise soojusliku võimsuse.</dd>
+          </dl>
+        </article>
+
+        <article class="mini-card">
+          <h3>Vahelduvvoolu genereerimine</h3>
+          <p>
+            Juhtmekeerd pindalaga <strong>S</strong> pöörleb magnetväljas magnetinduktsiooniga
+            <strong>B</strong>. Keerdu läbiv magnetvoog muutub:
+          </p>
+          <p class="formula">Φ = B · S · cos(α)</p>
+          <p>
+            Kui magnetvoog muutub, indutseeritakse elektromotoorjõud. Ideaalset sinusoidaalset
+            generaatorit kirjeldab lihtsustatud seos:
+          </p>
+          <p class="formula">ε = ε<sub>m</sub> sin(ωt)</p>
+          <p>
+            Maksimaalne elektromotoorjõud tekib siis, kui magnetvoog muutub kõige kiiremini.
+            See on veerandperioodi võrra nihkes magnetvoo maksimumist.
+          </p>
+        </article>
+
+        <article class="mini-card">
+          <h3>Hetkväärtused ja graafikud</h3>
+          <p class="formula">u(t) = U<sub>m</sub> sin(ωt)</p>
+          <p class="formula">i(t) = I<sub>m</sub> sin(ωt − φ)</p>
+          <p>
+            Puhta takisti korral on pinge ja voolutugevus faasis, seega <strong>φ = 0°</strong>.
+            Graafikul on nende maksimumid ja nullkohad samal ajal. Faasinihke liugur on lisatud
+            ainult graafiliseks võrdluseks.
+          </p>
+        </article>
+
+        <article class="mini-card">
+          <h3>Efektiivväärtused</h3>
+          <p class="formula">U = U<sub>m</sub> / √2, &nbsp; I = I<sub>m</sub> / √2</p>
+          <p class="formula">U<sub>m</sub> = √2 · U, &nbsp; I<sub>m</sub> = √2 · I</p>
+          <p>
+            Kui koormus on puhas takisti, saab keskmise võimsuse arvutada alalisvoolu valemitega:
+          </p>
+          <p class="formula">P = U · I = U² / R = I² · R</p>
+        </article>
+      </div>
+
+      <h3>Suurused ja ühikud</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Suurus</th>
+              <th>Tähis</th>
+              <th>Ühik</th>
+              <th>Tähendus simulatsioonis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Aeg</td><td>t</td><td>s</td><td>Hetk, millel väärtust loetakse.</td></tr>
+            <tr><td>Sagedus</td><td>f</td><td>Hz</td><td>Võngete arv sekundis.</td></tr>
+            <tr><td>Periood</td><td>T</td><td>s</td><td>Ühe täisvõnke kestus, T = 1 / f.</td></tr>
+            <tr><td>Ringsagedus</td><td>ω</td><td>rad/s</td><td>ω = 2πf.</td></tr>
+            <tr><td>Pinge hetkväärtus</td><td>u</td><td>V</td><td>Pinge väärtus ajahetkel t.</td></tr>
+            <tr><td>Pinge efektiivväärtus</td><td>U</td><td>V</td><td>Vahelduvpinge soojusliku toimega võrdne alalispinge.</td></tr>
+            <tr><td>Pinge maksimaalväärtus</td><td>U<sub>m</sub></td><td>V</td><td>Sinusoidpinge amplituud.</td></tr>
+            <tr><td>Voolutugevuse hetkväärtus</td><td>i</td><td>A</td><td>Voolutugevus ajahetkel t.</td></tr>
+            <tr><td>Voolutugevuse efektiivväärtus</td><td>I</td><td>A</td><td>Vahelduvvoolu soojusliku toimega võrdne alalisvool.</td></tr>
+            <tr><td>Võimsus</td><td>P, p</td><td>W</td><td>P on keskmine võimsus, p hetkeline võimsus.</td></tr>
+            <tr><td>Takistus</td><td>R</td><td>Ω</td><td>Lihtsustatud takisti koormus.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warning">
+        <h3>Mudeli piirangud ja lihtsustused</h3>
+        <p>
+          Simulatsioon kasutab ideaalset sinusoidaalset generaatorit ja peamiselt puhast takistit.
+          Tegelikus vahelduvvooluahelas võivad induktiivpoolid, kondensaatorid, mootorid ja juhtmete
+          takistused muuta faasi, võimsustegurit ning pinge kuju. Siin ei modelleerita trafot, elektrivõrgu
+          häiringuid ega keerulisi koormusi. Faasinihe on lisatud ainult selleks, et näha, kuidas graafikud
+          nihkuvad; arvutustes tuleb puhta takisti korral kasutada φ = 0°.
+        </p>
+      </div>
+    </section>
+
+    <section id="simulatsioon" class="section card">
+      <h2>Interaktiivne simulatsioon</h2>
+      <p>
+        Muuda sagedust, efektiivpinget ja koormustakistust. Graafikul kuvatakse pinge ja voolutugevuse
+        hetkväärtused. Generaatori joonis näitab, kuidas pöörlev juhtmekeerd seostub sinusoidaalse pingega.
+      </p>
+
+      <div class="sim-layout">
+        <aside class="controls" aria-label="Simulatsiooni juhtnupud">
+          <div class="control-group">
+            <label for="fRange">Sagedus f (Hz)</label>
+            <div class="range-row">
+              <input id="fRange" type="range" min="1" max="100" step="1" value="50" aria-label="Sagedus hertsides" />
+              <input id="fNumber" type="number" min="1" max="100" step="1" value="50" aria-label="Sageduse arvväärtus hertsides" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="uRange">Efektiivpinge U (V)</label>
+            <div class="range-row">
+              <input id="uRange" type="range" min="1" max="260" step="1" value="230" aria-label="Efektiivpinge voltides" />
+              <input id="uNumber" type="number" min="1" max="260" step="1" value="230" aria-label="Efektiivpinge arvväärtus voltides" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="rRange">Koormustakistus R (Ω)</label>
+            <div class="range-row">
+              <input id="rRange" type="range" min="5" max="500" step="1" value="100" aria-label="Koormustakistus oomides" />
+              <input id="rNumber" type="number" min="5" max="500" step="1" value="100" aria-label="Koormustakistuse arvväärtus oomides" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="phiRange">Faasinihe φ (°), võrdluseks</label>
+            <div class="range-row">
+              <input id="phiRange" type="range" min="-90" max="90" step="1" value="0" aria-label="Faasinihe kraadides" />
+              <input id="phiNumber" type="number" min="-90" max="90" step="1" value="0" aria-label="Faasinihke arvväärtus kraadides" />
+            </div>
+            <p class="small">Puhas takisti: φ = 0°. Positiivne φ tähendab, et vool jääb pingest maha.</p>
+          </div>
+
+          <div class="control-group">
+            <label for="timeRange">Ajahetk t (s)</label>
+            <input id="timeRange" type="range" min="0" max="0.04" step="0.0001" value="0.005" aria-label="Ajahetk sekundites" />
+            <output id="timeOutput">0,0050 s</output>
+          </div>
+
+          <div class="control-group">
+            <label for="speedSelect">Animatsiooni aeglustus</label>
+            <select id="speedSelect" aria-label="Vali animatsiooni aeglustus">
+              <option value="0.02">väga aeglane: 2% päriskiirusest</option>
+              <option value="0.06" selected>aeglane: 6% päriskiirusest</option>
+              <option value="0.15">kiirem õppemudel: 15% päriskiirusest</option>
+              <option value="0.35">demo: 35% päriskiirusest</option>
+            </select>
+            <p class="small">Päris 50 Hz võnkumist ei ole silmaga võimalik jälgida. See vaade on tahtlikult aeglustatud.</p>
+          </div>
+
+          <div class="control-group">
+            <label for="graphMode">Graafiku telg</label>
+            <select id="graphMode" aria-label="Vali graafiku telje kuju">
+              <option value="real" selected>Tegelikud ühikud: V ja A</option>
+              <option value="normalized">Normaliseeritud kuju: −1 kuni +1</option>
+            </select>
+            <p class="small">Vaikimisi näitab graafik tegelikke väärtusi. Normaliseeritud vaates võrreldakse ainult laine kuju.</p>
+          </div>
+
+          <div class="button-row">
+            <button id="playPauseBtn" class="primary" type="button" aria-label="Käivita või peata animatsioon">Käivita animatsioon</button>
+            <button id="stepBackBtn" type="button" aria-label="Liigu ühe sammu võrra tagasi">−15°</button>
+            <button id="stepForwardBtn" type="button" aria-label="Liigu ühe sammu võrra edasi">+15°</button>
+            <button id="resetBtn" type="button" aria-label="Lähtesta simulatsioon">Lähtesta</button>
+          </div>
+          <p class="small">Sammunupud aitavad võrrelda mähise asendit, graafiku ajahetke ja hetkeväärtusi.</p>
+        </aside>
+
+        <div class="visual-area">
+          <div class="canvas-card">
+            <h3>Generaatori õppemudel</h3>
+            <canvas id="generatorCanvas" width="760" height="360" aria-label="Pöörleva juhtmekeeru ja magnetvälja animatsioon"></canvas>
+          </div>
+          <div class="canvas-card">
+            <h3>Pinge ja voolutugevuse graafikud</h3>
+            <canvas id="graphCanvas" width="900" height="460" aria-label="Pinge ja voolutugevuse graafikud ajas"></canvas>
+          </div>
+          <div class="canvas-card">
+            <h3>Hetkvõimsuse graafik takistil</h3>
+            <canvas id="powerCanvas" width="900" height="300" aria-label="Hetkvõimsuse graafik ajas"></canvas>
+            <p class="small">Puhta takisti korral on p(t) = u(t) · i(t) alati mitte-negatiivne, kuigi pinge ja vool muudavad suunda.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-grid" aria-live="polite">
+        <div class="result-card"><span>Periood T</span><strong id="periodValue">–</strong></div>
+        <div class="result-card"><span>Ringsagedus ω</span><strong id="omegaValue">–</strong></div>
+        <div class="result-card"><span>U<sub>m</sub></span><strong id="uMaxValue">–</strong></div>
+        <div class="result-card"><span>I</span><strong id="iRmsValue">–</strong></div>
+        <div class="result-card"><span>I<sub>m</sub></span><strong id="iMaxValue">–</strong></div>
+        <div class="result-card"><span>Keskmine võimsus P</span><strong id="pAvgValue">–</strong></div>
+        <div class="result-card"><span>Hetkpinge u(t)</span><strong id="uInstantValue">–</strong></div>
+        <div class="result-card"><span>Hetkvool i(t)</span><strong id="iInstantValue">–</strong></div>
+        <div class="result-card"><span>Hetkvõimsus p(t)</span><strong id="pInstantValue">–</strong></div>
+      </div>
+
+      <div class="formula-panel">
+        <h3>Hetkel kasutatav seos</h3>
+        <p id="formulaText" class="formula">–</p>
+        <p id="interpretationText">–</p>
+        <p class="note"><strong>Efektiivväärtuse märkus.</strong> Efektiivpinge U ei ole ajas võnkuv hetkväärtus. Graafikul olevad +U ja −U abijooned näitavad ainult võrdlustaset sinusoidi kõrval; füüsikaline efektiivpinge ise on positiivne väärtus.</p>
+      </div>
+    </section>
+
+    <section id="naited" class="section card">
+      <h2>Elulised näited</h2>
+      <div id="examplesContainer" class="example-grid"></div>
+    </section>
+
+    <section id="ylesanded" class="section card">
+      <h2>Harjutusülesanded</h2>
+      <p>
+        Sisesta vastus või vali õige variant. Arvutusülesannetes kasuta ühikutega kooskõlas olevaid
+        väärtusi. Väike ümardusviga on lubatud.
+      </p>
+      <div id="tasksContainer" class="task-list"></div>
+      <div class="button-row">
+        <button id="checkAllTasksBtn" class="primary" type="button">Kontrolli kõik harjutused</button>
+        <button id="resetTasksBtn" type="button">Tühjenda harjutused</button>
+      </div>
+    </section>
+
+    <section id="tunnikontroll" class="section card">
+      <h2>Tunnikontroll</h2>
+      <p>
+        Tunnikontrollis on 10 küsimust. Iga õige vastus annab 1 punkti. Pärast kontrollimist näed
+        punktisummat, tagasisidet ja õiget lahenduskäiku.
+      </p>
+      <form id="quizForm" class="quiz-form"></form>
+      <div class="button-row">
+        <button id="checkQuizBtn" class="primary" type="button">Kontrolli tunnikontrolli</button>
+        <button id="resetQuizBtn" type="button">Tühjenda tunnikontroll</button>
+      </div>
+      <div id="quizResult" class="score-box" aria-live="polite"></div>
+    </section>
+
+    <section id="kokkuvote" class="section card">
+      <h2>Kokkuvõte</h2>
+      <div class="summary-grid">
+        <div class="mini-card">
+          <h3>Peamine järeldus</h3>
+          <p>
+            Sinusoidaalne vahelduvvool tekib siis, kui elektromotoorjõud muutub ajas harmooniliselt.
+            Efektiivväärtused võimaldavad vahelduvvoolu soojuslikku mõju võrrelda alalisvooluga.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h3>Pärast simulatsiooni peaksid oskama</h3>
+          <ul class="check-list">
+            <li>kasutada seoseid u = U<sub>m</sub> sin(ωt) ja i = I<sub>m</sub> sin(ωt − φ);</li>
+            <li>leida U<sub>m</sub>, I<sub>m</sub>, U ja I;</li>
+            <li>arvutada perioodi T, ringsagedust ω ja takisti võimsust P;</li>
+            <li>selgitada, miks keskmine vool võib olla null, kuid soojuslik võimsus ei ole null.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Õppemudel 7.–9. klassile. Kõik arvutused tehakse brauseris ilma interneti ja väliste teekideta.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
